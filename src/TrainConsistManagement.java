@@ -11,7 +11,7 @@ class Bogie {
     }
 
     public String toString() {
-        return "Bogie Type: " + type + ", Capacity: " + capacity;
+        return "Capacity: " + capacity;
     }
 }
 
@@ -25,11 +25,11 @@ public class TrainConsistManagement {
         bogies.add(new Bogie("First Class", 50));
         bogies.add(new Bogie("Sleeper", 80));
 
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.type));
 
-        System.out.println("Filtered Bogies (Capacity > 60):");
-        filteredBogies.forEach(System.out::println);
+        groupedBogies.forEach((k, v) -> {
+            System.out.println(k + ": " + v);
+        });
     }
 }
